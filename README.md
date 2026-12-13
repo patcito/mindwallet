@@ -37,13 +37,23 @@ $ dep ensure
 
 Now build the binary:
 
-$ go build mindwallet.go
+$ go build -mod=readonly -o mindwallet .
 
-Run it like that:
+By default, MindWallet prompts interactively for your password and passphrase (salt) with terminal echo disabled so they are not displayed on screen or saved in your shell history:
 
-$ ./mindwallet bitcoin my_password my_salt
+$ ./mindwallet bitcoin
 
-You can add more memory cost at the end by adding one the following options: strong, very_strong or ridiculously_strong. These can take minutes
-to execute but as this is something you won't be re-uinsg a lot, it may not be a big deal.
+You can also pass a strength option (`normal`, `strong`, `super_strong`, or `ridiculously_strong`):
+
+$ ./mindwallet bitcoin strong
+
+For quick tests, you can still pass the password and passphrase inline:
+
+$ ./mindwallet bitcoin my_password my_passphrase
+$ ./mindwallet bitcoin my_password my_passphrase strong
+
+When stdin is not a terminal, the default mode reads the password and passphrase as two lines from stdin.
+
+Stronger options (`strong`, `super_strong`, `ridiculously_strong`) add more memory and CPU cost and can take minutes to execute, which is usually fine since this is not something you run often.
 
 Have fun!
